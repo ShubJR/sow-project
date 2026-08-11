@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Menu, X, Shield } from 'lucide-react';
 
 export default function Navbar() {
@@ -33,7 +34,8 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
+          {/* Logo - clickable to home */}
+          <Link href="/" className="flex items-center space-x-2">
             <div className="bg-gradient-to-br from-pink-500 to-purple-600 p-2 rounded-lg">
               <Shield className="w-6 h-6 text-white" />
             </div>
@@ -44,8 +46,9 @@ export default function Navbar() {
             >
               SOW
             </span>
-          </div>
+          </Link>
 
+          {/* Desktop menu */}
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <a
@@ -58,11 +61,27 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
-            <button className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg hover:scale-105 transition-all">
+
+            {/* Login link */}
+            <Link
+              href="/login"
+              className={`font-medium transition-colors hover:text-pink-500 ${
+                scrolled ? 'text-gray-700' : 'text-white'
+              }`}
+            >
+              Login
+            </Link>
+
+            {/* Get Started -> Signup */}
+            <Link
+              href="/signup"
+              className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg hover:scale-105 transition-all inline-block"
+            >
               Get Started
-            </button>
+            </Link>
           </div>
 
+          {/* Mobile menu toggle */}
           <button
             className={`md:hidden ${scrolled ? 'text-gray-900' : 'text-white'}`}
             onClick={() => setIsOpen(!isOpen)}
@@ -71,6 +90,7 @@ export default function Navbar() {
           </button>
         </div>
 
+        {/* Mobile menu */}
         {isOpen && (
           <div className="md:hidden mt-4 bg-white rounded-lg shadow-xl p-4 animate-fadeIn">
             {navLinks.map((link) => (
@@ -83,9 +103,24 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
-            <button className="w-full mt-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-2 rounded-full font-medium">
+
+            {/* Login link (mobile) */}
+            <Link
+              href="/login"
+              className="block py-2 text-gray-700 hover:text-pink-500 font-medium"
+              onClick={() => setIsOpen(false)}
+            >
+              Login
+            </Link>
+
+            {/* Get Started -> Signup (mobile) */}
+            <Link
+              href="/signup"
+              className="block w-full mt-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-2 rounded-full font-medium text-center"
+              onClick={() => setIsOpen(false)}
+            >
               Get Started
-            </button>
+            </Link>
           </div>
         )}
       </div>
